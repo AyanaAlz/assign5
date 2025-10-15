@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 3</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" >
+  <link rel="stylesheet" href="3task.css">
+  
+</head>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+              data-bs-target="#nav" aria-controls="nav" aria-expanded="false"
+              aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Task 1</a></li>
+          <li class="nav-item"><a class="nav-link" href="task2.html">Task 2</a></li>
+          <li class="nav-item"><a class="nav-link active" href="task3.html">Task 3</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+<body class="bg-light p-4">
+
+  <div class="container mt-5">
+    <h2 class="text-center mb-4">Registration</h2>
+
+    <form class="row g-3 needs-validation" novalidate>
+      <div class="col-md-6">
+        <label for="firstName" class="form-label">First Name</label>
+        <input type="text" class="form-control" id="firstname" placeholder="Enter first name" required minlength="2" maxlength="30">
+        <div class="valid-feedback">Looks good!</div>
+        <div class="invalid-feedback">Please enter your first name</div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="lastName" class="form-label">Last Name</label>
+        <input type="text" class="form-control" id="lastname" placeholder="Enter last name" required minlength="2" maxlength="30">
+        <div class="valid-feedback">Looks good!</div>
+        <div class="invalid-feedback">Please enter your last name</div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" placeholder="example@gmail.com"
+               pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.com$" required>
+        <div class="valid-feedback">Perfect email!</div>
+        <div class="invalid-feedback">Please enter a valid email address</div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control" id="password" minlength="6"
+               placeholder="Minimum 6 characters" required>
+        <div class="valid-feedback">Strong password!</div>
+        <div class="invalid-feedback">Password must be at least 6 characters long</div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="confirmPassword" class="form-label">Confirm Password</label>
+        <input type="password" class="form-control" id="confirmpassword" required>
+        <div class="valid-feedback">Passwords match!</div>
+        <div class="invalid-feedback">Passwords do not match</div>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label d-block">Gender</label>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="gender" id="male" value="male" required>
+          <label class="form-check-label" for="male">Male</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="radio" name="gender" id="female" value="female">
+          <label class="form-check-label" for="female">Female</label>
+        </div>
+        <div class="invalid-feedback d-block">Please select your gender</div>
+      </div>
+
+      <div class="col-md-12">
+        <label class="form-label d-block">Hobbies</label>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="checkbox" id="reading" value="reading">
+          <label class="form-check-label" for="reading">Reading</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="checkbox" id="traveling" value="traveling">
+          <label class="form-check-label" for="traveling">Traveling</label>
+        </div>
+        <div class="form-check form-check-inline">
+          <input class="form-check-input" type="checkbox" id="music" value="music">
+          <label class="form-check-label" for="music">Music</label>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <label for="country" class="form-label">Country</label>
+        <select class="form-select" id="country" required>
+          <option selected disabled value="">Choose</option>
+          <option>Kazakhstan</option>
+          <option>USA</option>
+          <option>Japan</option>
+        </select>
+        <div class="invalid-feedback">Please select a country</div>
+      </div>
+
+      <div class="col-12 text-center mt-4">
+        <button class="btn btn-primary me-2" type="submit">Submit</button>
+        <button class="btn btn-secondary" type="reset">Reset</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    (() => {
+      'use strict'
+      const forms = document.querySelectorAll('.needs-validation')
+      Array.from(forms).forEach(form => {
+        form.addEventListener('submit', event => {
+          const password = document.getElementById('password');
+          const confirmPassword = document.getElementById('confirmpassword');
+          if (password.value !== confirmPassword.value) {
+            confirmPassword.setCustomValidity("Passwords do not match");
+          } else {
+            confirmPassword.setCustomValidity("");
+          }
+          if (!form.checkValidity()) {
+            event.preventDefault()
+            event.stopPropagation()
+          }
+          form.classList.add('was-validated')
+        }, false)
+      })
+    })()
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
